@@ -1,0 +1,58 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block extra_css %} {% endblock %}
+ {% block content %} 
+ <div class="pagetitle">
+    <h1>Dashboard</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">Home</li>
+            <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+        </ol>
+    </nav>
+ </div>
+ <section class="section-dashboard">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Welcome to Edura Dashboard</h5>
+                    <p class="card-text"> Manage your students track their progress efficiently</p>
+                </div>
+            </div>
+            {% if enrollment_counts %}
+            <h5 class="fw-bold mt-3">Existing Students</h5>
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h5 class="card-title text-center mt3">Enrollment Status Summary</h5>
+                    <div class="row text-center">
+                        <div class="col-2">
+                            <p class="mb-1">Active</p>
+                            <h4>{{ enrollment_counts.active }}</h4>
+                        </div>
+                        <div class="col-2">
+                            <p class="mb-1">Transferred</p>
+                            <h4>{{ enrollment_counts.transferred }}</h4>
+                        </div>
+                        <div class="col-2">
+                            <p class="mb-1">Dismissed</p>
+                            <h4>{{ enrollment_counts.dismissed }}</h4>
+                        </div>
+                        <div class="col-2">
+                            <p class="mb-1">Graduated</p>
+                            <h4>{{ enrollment_counts.graduated }}</h4>
+                        </div>
+                        <div class="col-2">
+                            <p class="mb-1 fw-bold">Total</p>
+                            <h4>{{ enrollment_counts.total }}</h4>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+ </section>
+ {% endblock %}
+{% block extra_scripts %} {% endblock %}
